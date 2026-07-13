@@ -53,6 +53,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 | [開発ガイド](docs/development.md) | 環境構築・ビルド・チューニング定数・拡張手順 |
 | [プロンプト調整ガイド](docs/prompt-guide.md) | AIの振る舞いの変え方(コピペ例つき) |
 | [M0 PoC結果](docs/poc-m0.md) | 外部アプリ起動の実機検証(アプリ内会話を本命にした根拠) |
+| [改善ロードマップ](docs/roadmap.md) | 今後の改善バックログ(Issue化できる粒度) |
 | [CHANGELOG](CHANGELOG.md) | 変更履歴 |
 
 ## ライセンス / 免責

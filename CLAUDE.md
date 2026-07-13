@@ -7,6 +7,7 @@
 3. `docs/architecture.md` — 内部構造と会話アルゴリズム(状態機械・3層の会話終わり検知)
 4. `docs/development.md` — ビルド手順・チューニング定数・拡張手順
 5. `CHANGELOG.md` — バージョン履歴
+6. `docs/roadmap.md` — **次にやることはここから選ぶ**(改善バックログ。背景・起点ファイル付き)
 
 守るべき鉄則: `alarm/` パッケージは `conversation/` に依存させない(NFR-1)。
 DBは destructive migration 禁止。会話の中身は端末外に保存しない(NFR-5)。
