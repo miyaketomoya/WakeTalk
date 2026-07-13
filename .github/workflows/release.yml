@@ -1,0 +1,40 @@
+# タグ `v*` を push すると、APKを添付した GitHub Release を自動作成する。
+# 例: git tag v0.3.0 && git push origin v0.3.0
+#
+# 注: 個人利用アプリのため、添付するのは debug 署名の APK
+# (そのまま端末にインストール可能)。ストア用の署名鍵は使わない・持たない。
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle (with cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build & unit tests
+        run: ./gradlew :app:assembleDebug :app:testDebugUnitTest
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk "WakeTalk-${{ github.ref_name }}.apk"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: WakeTalk-${{ github.ref_name }}.apk
+          generate_release_notes: true
