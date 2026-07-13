@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Wake Talk</string>
+    <string name="channel_alarm">アラーム</string>
+    <string name="channel_missed">聞き逃したアラーム</string>
+    <string name="action_snooze">スヌーズ</string>
+    <string name="action_dismiss">止める</string>
+    <string name="missed_title">アラームを聞き逃しました</string>
+    <string name="missed_text">%s のアラームは5分間応答がなかったため停止しました</string>
+    <string name="launch_failed">英会話アプリを起動できませんでした。アプリがインストールされているか確認してください。</string>
+</resources>
